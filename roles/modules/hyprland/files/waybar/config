@@ -1,0 +1,91 @@
+[
+  {
+    "battery": {
+      "format": "󰍃 {capacity}%",
+      "format-alt": "{time} {icon}",
+      "format-charging": "󰍊 {capacity}%",
+      "format-plugged": "󰍊 {capacity}%",
+      "states": {
+        "critical": 15,
+        "warning": 30
+      }
+    },
+    "clock": {
+      "format": " {:%a %b %d 󱂲 %I:%M %p}",
+      "timezone": "America/New_York",
+      "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "cpu": {
+      "format": " {usage}%",
+      "interval": 10,
+      "max-length": 10
+    },
+    "height": 32,
+    "hyprland/workspaces": {
+      "active-only": false,
+      "all-outputs": true,
+      "disable-scroll": true,
+      "format": "{icon}",
+      "format-icons": {
+        "1": "I",
+        "2": "II",
+        "3": "III",
+        "4": "IV",
+        "5": "V",
+        "default": ""
+      },
+      "on-click": "activate"
+    },
+    "layer": "top",
+    "margin-left": 10,
+    "margin-right": 10,
+    "margin-top": 6,
+    "memory": {
+      "format": " {used:0.1f}G",
+      "interval": 10,
+      "max-length": 10
+    },
+    "modules-center": [
+      "clock"
+    ],
+    "modules-left": [
+      "hyprland/workspaces",
+      "hyprland/submap"
+    ],
+    "modules-right": [
+      "cpu",
+      "memory",
+      "network",
+      "pulseaudio",
+      "battery",
+      "tray"
+    ],
+    "network": {
+      "format-disconnected": "󰖺 Disconnected",
+      "format-ethernet": "󰋠 {ipaddr}/{cidr}",
+      "format-wifi": " {essid}",
+      "on-click": "kitty --class floating_term -e nmtui",
+      "tooltip-format": "󰋠 {ifname} via {gwaddr}"
+    },
+    "position": "top",
+    "pulseaudio": {
+      "format": "{icon} {volume}%",
+      "format-icons": {
+        "default": [
+          "󰗷",
+          "󰗿",
+          "󰗵"
+        ]
+      },
+      "format-muted": "󰝟 Muted",
+      "on-click": "kitty --class floating_term -e pulsemixer",
+      "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+      "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
+    },
+    "spacing": 4,
+    "tray": {
+      "icon-size": 16,
+      "spacing": 10
+    }
+  }
+]

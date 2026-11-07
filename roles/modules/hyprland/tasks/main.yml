@@ -1,0 +1,46 @@
+---
+- name: Install Hyprland
+  ansible.builtin.apt:
+    name: 
+      - hyprland
+      - kitty
+      - hyprland-qtutils
+      - hyprland-backgrounds
+      - waybar
+    state: present
+    update_cache: true
+
+- name: Create Hyprland Config Directory
+  ansible.builtin.file:
+    path: /home/adminja/.config/hypr
+    state: directory
+    owner: adminja
+    group: adminja
+    mode: "0755"
+
+- name: Deploy Hyprland Lua Configuration
+  ansible.builtin.copy:
+    src: hypr/hyprland.lua
+    dest: /home/adminja/.config/hypr/hyprland.lua
+    owner: adminja
+    group: adminja
+    mode: "0644"
+
+- name: Create Waybar Config Directory
+  ansible.builtin.file:
+    path: /home/adminja/.config/waybar
+    state: directory
+    owner: adminja
+    group: adminja
+    mode: "0755"
+
+- name: Deploy Waybar Configuration
+  ansible.builtin.copy:
+    src: "waybar/{{ item }}"
+    dest: "/home/adminja/.config/waybar/{{ item }}"
+    owner: adminja
+    group: adminja
+    mode: "0644"
+  loop:
+    - config
+    - style.css
