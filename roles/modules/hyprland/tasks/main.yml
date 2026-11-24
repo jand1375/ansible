@@ -7,6 +7,8 @@
       - hyprland-qtutils
       - hyprland-backgrounds
       - waybar
+      - fonts-font-awesome
+      - rofi
     state: present
     update_cache: true
 
@@ -44,3 +46,35 @@
   loop:
     - config
     - style.css
+
+- name: Create Rofi Config Directory
+  ansible.builtin.file:
+    path: /home/adminja/.config/rofi
+    state: directory
+    owner: adminja
+    group: adminja
+    mode: "0755"
+
+- name: Deploy Rofi Config
+  ansible.builtin.copy:
+    src: rofi/config.rasi
+    dest: /home/adminja/.config/rofi/config.rasi
+    owner: adminja
+    group: adminja
+    mode: "0644"
+
+- name: Create Kitty Config Directory
+  ansible.builtin.file:
+    path: /home/adminja/.config/kitty
+    state: directory
+    owner: adminja
+    group: adminja
+    mode: "0755"
+
+- name: Deploy Kitty Configuration
+  ansible.builtin.copy:
+    src: kitty/kitty.conf
+    dest: /home/adminja/.config/kitty/kitty.conf
+    owner: adminja
+    group: adminja
+    mode: "0644"

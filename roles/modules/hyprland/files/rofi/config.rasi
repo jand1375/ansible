@@ -1,0 +1,9 @@
+configuration {
+location: 0;
+modi: "drun,run,window";
+show-icons: true;
+sidebar-mode: true;
+terminal: "kitty";
+xoffset: 0;
+yoffset: 0;
+}

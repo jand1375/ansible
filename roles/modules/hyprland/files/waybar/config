@@ -1,22 +1,22 @@
 [
   {
     "battery": {
-      "format": "󰍃 {capacity}%",
+      "format": "\uf240 {capacity}%",
       "format-alt": "{time} {icon}",
-      "format-charging": "󰍊 {capacity}%",
-      "format-plugged": "󰍊 {capacity}%",
+      "format-charging": "\uf0e7 {capacity}%",
+      "format-plugged": "\uf1e6 {capacity}%",
       "states": {
         "critical": 15,
         "warning": 30
       }
     },
     "clock": {
-      "format": " {:%a %b %d 󱂲 %I:%M %p}",
+      "format": "\uf073 {:%a %b %d \uf017 %I:%M %p}",
       "timezone": "America/New_York",
       "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
     "cpu": {
-      "format": " {usage}%",
+      "format": "\uf2db{usage}%",
       "interval": 10,
       "max-length": 10
     },
@@ -41,7 +41,7 @@
     "margin-right": 10,
     "margin-top": 6,
     "memory": {
-      "format": " {used:0.1f}G",
+      "format": "\uf538 {used:0.1f}G",
       "interval": 10,
       "max-length": 10
     },

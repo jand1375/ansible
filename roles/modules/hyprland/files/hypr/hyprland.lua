@@ -147,5 +147,6 @@ end
 -- startup
 hl.on("hyprland.start", function()
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
+  hl.exec_cmd("waybar")
 end)
 
