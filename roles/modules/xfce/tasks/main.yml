@@ -1,0 +1,31 @@
+---
+- name: Install XFCE and XRDP
+  ansible.builtin.apt:
+    name:
+      - xfce4
+      - xfce4-goodies
+      - xrdp
+    state: present
+    update_cache: true
+
+- name: Add xrdp user to ssl-cert group
+  ansible.builtin.user:
+    name: xrdp
+    groups: ssl-cert
+    append: true
+  notify: Restart xrdp
+
+- name: Configure .xsession to launch XFCE
+  ansible.builtin.copy:
+    dest: "/home/{{ xfce_user }}/.xsession"
+    content: "xfce4-session\n"
+    owner: "{{ xfce_user }}"
+    group: "{{ xfce_user }}"
+    mode: "0644"
+  notify: Restart xrdp
+
+- name: Ensure xrdp service is enabled
+  ansible.builtin.systemd:
+    name: xrdp
+    state: started
+    enabled: true

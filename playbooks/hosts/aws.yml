@@ -1,6 +1,6 @@
 ---
-- name: AWS Config
-  hosts: all
+- name: AWS Base Config (common)
+  hosts: skynet
   become: true
 
   vars_files:
@@ -11,5 +11,22 @@
     - system_utilities
     - neovim
 
+- name: Configure Docker Host
+  hosts: docker
+  become: true
 
-- import_playbook: ../services/docker.yml    
+  vars_files:
+    - ../../vars/users_vault.yml
+
+  roles:
+    - docker
+
+- name: Configure SQL Server
+  hosts: bunker
+  become: true
+
+  vars_files:
+    -../../vars/users_vault.yml
+
+  roles: 
+ 

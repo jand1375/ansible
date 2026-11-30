@@ -1,0 +1,10 @@
+---
+- name: Mule Test Config AWS
+  hosts: mule
+  become: true
+
+  vars_files:
+    - ../../vars/users_vault.yml
+
+  roles:
+    - xfce 
