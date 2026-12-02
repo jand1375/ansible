@@ -10,6 +10,7 @@
     - users
     - system_utilities
     - neovim
+    - xfce
 
 - name: Configure Docker Host
   hosts: docker
