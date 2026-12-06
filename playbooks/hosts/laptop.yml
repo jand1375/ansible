@@ -1,6 +1,6 @@
 --- 
 - name: Client Config
-  hosts: all 
+  hosts: laptop 
   become: true
 
   vars_files:
@@ -10,4 +10,5 @@
     - users
     - system_utilities
     - neovim
-    - hyprland
+    - tofu
+

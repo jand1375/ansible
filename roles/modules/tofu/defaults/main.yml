@@ -1,0 +1,3 @@
+---
+opentofu_package_state: present
+opentofu_apt_lock_timeout: 300

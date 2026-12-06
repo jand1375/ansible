@@ -1,0 +1,48 @@
+---
+- name: Install APT repository prerequisites
+  ansible.builtin.apt:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - gnupg
+    state: present
+    update_cache: true
+    lock_timeout: "{{ opentofu_apt_lock_timeout }}"
+
+- name: Ensure /etc/apt/keyrings directory exists
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Download Opentofu repo signing key
+  ansible.builtin.get_url:
+    url: https://packages.opentofu.org/opentofu/tofu/gpgkey
+    dest: /etc/apt/keyrings/opentofu-repo.asc
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Configure OpenTofu APT repository
+  ansible.builtin.deb822_repository:
+    name: opentofu
+    types:
+      - deb
+    uris:
+      - https://packages.opentofu.org/opentofu/tofu/any/
+    suites:
+      - any
+    components:
+      - main
+    signed_by: /etc/apt/keyrings/opentofu-repo.asc
+    state: present
+
+- name: Install OpenTofu package
+  ansible.builtin.apt:
+    name: tofu
+    state: "{{ opentofu_package_state }}"
+    update_cache: true
+    lock_timeout: "{{ opentofu_apt_lock_timeout }}"

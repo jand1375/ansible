@@ -3,10 +3,10 @@
   ansible.builtin.apt:
     name:
       - neovim
-      - rustc
-      - cargo
-      - rust-analyzer
-      - rustfmt
+      - rustc-1.97
+      - cargo-1.97
+      - rust-1.97-analyzer
+      - rustfmt-1.97
     state: present
     update_cache: true
 
