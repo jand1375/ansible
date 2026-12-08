@@ -1,0 +1,16 @@
+---
+- name: Create Kitty Config Directory
+  ansible.builtin.file:
+    path: /home/adminja/.config/kitty
+    state: directory
+    owner: adminja
+    group: adminja
+    mode: "0755"
+
+- name: Deploy Kitty Configuration
+  ansible.builtin.copy:
+    src: kitty/kitty.conf
+    dest: /home/adminja/.config/kitty/kitty.conf
+    owner: adminja
+    group: adminja
+    mode: "0644"

@@ -25,6 +25,7 @@
   loop:
     - ssh_keys/nixos_laptop.pub
     - ssh_keys/debian_laptop.pub
+    - ssh_keys/ubuntu_laptop.pub
 
 - name: Create .hushlogin for adminja
   ansible.builtin.copy:

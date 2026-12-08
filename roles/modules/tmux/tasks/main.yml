@@ -1,0 +1,16 @@
+---
+- name: Create Tmux Config Directory
+  ansible.builtin.file:
+    path: /home/adminja/.config/tmux
+    state: directory
+    owner: adminja
+    group: adminja
+    mode: "0755"
+
+- name: Deploy Tmux Configuration
+  ansible.builtin.copy:
+    src: tmux.conf
+    dest: /home/adminja/.config/tmux/tmux.conf
+    owner: adminja
+    group: adminja
+    mode: "0644"

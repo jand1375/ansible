@@ -4,8 +4,10 @@
     name:
       - ca-certificates
       - curl
+      - gnupg
     state: present
     update_cache: true
+    lock_timeout: 300
     
 - name: Configure Docker APT repository
   ansible.builtin.deb822_repository:
@@ -13,14 +15,14 @@
     types:
       - deb
     uris:
-      - https://download.docker.com/linux/debian
+      - https://download.docker.com/linux/ubuntu
     suites:
       - "{{ ansible_facts['distribution_release'] }}"
     components:
       - stable
     architectures:
       - "{{ 'amd64' if ansible_facts['architecture'] == 'x86_64' else ansible_facts['architecture'] }}"
-    signed_by: https://download.docker.com/linux/debian/gpg
+    signed_by: https://download.docker.com/linux/ubuntu/gpg
     state: present
 
 - name: Install Docker Engine packages
